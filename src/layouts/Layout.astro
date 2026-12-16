@@ -44,6 +44,21 @@ const faviconUrl = config?.logo?.asset?.url || "/favicon.svg";
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    {/* Google Tag Manager (Meta Ads) - debe ir lo más arriba posible en el head */}
+    <script is:inline>
+      (function (w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+        var f = d.getElementsByTagName(s)[0],
+          j = d.createElement(s),
+          dl = l != "dataLayer" ? "&l=" + l : "";
+        j.async = true;
+        j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
+        f.parentNode.insertBefore(j, f);
+      })(window, document, "script", "dataLayer", "GTM-P69DC3Z4");
+    </script>
+
     <meta name="generator" content={Astro.generator} />
     <title>{pageTitle}</title>
     <meta name="description" content={metaDescription} />
@@ -140,6 +155,15 @@ const faviconUrl = config?.logo?.asset?.url || "/favicon.svg";
   <body
     class="min-h-screen flex flex-col bg-background text-text antialiased font-body"
   >
+    {/* Google Tag Manager (noscript) - inmediatamente después de abrir el body */}
+    <noscript>
+      <iframe
+        src="https://www.googletagmanager.com/ns.html?id=GTM-P69DC3Z4"
+        height="0"
+        width="0"
+        style="display:none;visibility:hidden"
+        title="Google Tag Manager"></iframe>
+    </noscript>
     <Navbar config={config} />
 
     <main id="main-content" class="flex-1" tabindex="-1">
